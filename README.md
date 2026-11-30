@@ -1,8 +1,6 @@
 # RailDisplay
 ODE WS2026 – Remote Display
 
-# RailDisplay
-
 - Name (icXXbXXX@technikum-wien.at)
 - Name (icXXbXXX@technikum-wien.at)
 - Name (icXXbXXX@technikum-wien.at)
