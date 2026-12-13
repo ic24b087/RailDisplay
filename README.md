@@ -1,9 +1,9 @@
 # RailDisplay
 ODE WS2026 – Remote Display
 
-- Name (icXXbXXX@technikum-wien.at)
-- Name (icXXbXXX@technikum-wien.at)
-- Name (icXXbXXX@technikum-wien.at)
+- Helmut Roser    (ic23b113@technikum-wien.at)
+- Bernd Hofmann   (ic24b087@technikum-wien.at)
+- Lukas Kammerer  (ic24b054@technikum-wien.at)
 
 ## Projektbeschreibung
 
