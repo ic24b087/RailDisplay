@@ -7,31 +7,34 @@ ODE WS2026 – Remote Display
 
 ## Projektbeschreibung
 
-Eine JavaFX-Anwendung zur zentralen Verwaltung einer digitalen Abfahrtstafel eines Bahnhofs. Zugverbindungen und Fahrgastinformationen können erstellt, bearbeitet und über TCP an ein entferntes Display übertragen werden.
+Eine JavaFX-Anwendung zur zentralen Verwaltung einer digitalen
+Abfahrtstafel eines Bahnhofs. Zugverbindungen und
+Fahrgastinformationen können erstellt, bearbeitet und über TCP
+an ein entferntes Display übertragen werden.
 
 ## Must Have Features (Genügend – 4)
 
-- [ ] Zugverbindungen und Fahrgastinformationen erstellen, bearbeiten und löschen.
-- [ ] Inhalte über TCP übertragen und anzeigen.
-- [ ] Inhalte speichern und wieder laden.
+- [ ] Zugverbindungen und Fahrgastinformationen können erstellt, bearbeitet und gelöscht werden.
+- [ ] Inhalte können über TCP an ein entferntes Display übertragen und dort angezeigt werden.
+- [ ] Inhalte können in einer Datei gespeichert und nach einem Neustart wieder geladen werden.
 
 ## Should Have Features (Befriedigend – 3)
 
-- [ ] Verspätungen eintragen und anzeigen.
-- [ ] Schriftgröße anpassen.
-- [ ] Zugausfälle eintragen und anzeigen.
+- [ ] Die Schriftgröße sowie die Schrift- und Hintergrundfarbe der Abfahrtstafel können angepasst werden.
+- [ ] Zugverbindungen können nach ihrer Abfahrtszeit sortiert werden.
+- [ ] Die aktuelle Uhrzeit wird auf der Abfahrtstafel angezeigt und automatisch aktualisiert.
 
 ## Nice to Have Features (Gut – 2)
 
-- [ ] Zugverbindungen nach Zielort durchsuchen.
-- [ ] Schrift- und Hintergrundfarbe anpassen.
-- [ ] Zugverbindungen nach Abfahrtszeit sortieren.
+- [ ] Zugverbindungen können nach ihrem Zielort durchsucht werden.
+- [ ] Die Abfahrtstafel kann zwischen Fenster- und Vollbildmodus wechseln (Responsive).
+- [ ] Verspätungen können eingetragen und auf der Abfahrtstafel automatisch hervorgehoben werden.
 
 ## Overkill (Sehr Gut – 1)
 
-- [ ] Gleisänderungen eintragen und hervorheben.
-- [ ] Zwischen Fenster- und Vollbildmodus wechseln.
-- [ ] Zugverbindungen nach Gleis filtern.
+- [ ] Gleisänderungen können eingetragen und auf der Abfahrtstafel hervorgehoben werden.
+- [ ] Die verbleibenden Minuten bis zur Abfahrt werden automatisch angezeigt.
+- [ ] Der Verbindungsstatus zwischen Server und Remote Display wird automatisch überwacht und angezeigt.
 
 ## Projektboard
 
