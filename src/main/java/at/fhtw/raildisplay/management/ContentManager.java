@@ -11,4 +11,18 @@ public class ContentManager {
     public List<DisplayContent> getContents() {
         return contents;
     }
+
+    public void addContent(DisplayContent content) {
+
+    }
+
+    public void removeContent(DisplayContent content) {
+
+    }
+
+    public void setContents(List<DisplayContent> contents) {
+
+    }
+
+
 }
