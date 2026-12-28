@@ -14,11 +14,11 @@ public class DisplayClient {
 
 
 
-    public List<DisplayContent> receiveContents() throws IOException {
+    public List<DisplayContent> receiveContents(String host) throws IOException {
 
         List<DisplayContent> contents = new ArrayList<>();
 
-        try (Socket client = new Socket("localhost", 4711);
+        try (Socket client = new Socket(host, 4711);
              InputStreamReader reader = new InputStreamReader(client.getInputStream());
              BufferedReader bufferReader = new BufferedReader(reader)) {
 
@@ -38,7 +38,7 @@ public class DisplayClient {
         DisplayClient client = new DisplayClient();
 
         try {
-            List<DisplayContent> contents = client.receiveContents();
+            List<DisplayContent> contents = client.receiveContents("localhost");
 
             for (DisplayContent content : contents) {
                 System.out.println(content.getDisplay());

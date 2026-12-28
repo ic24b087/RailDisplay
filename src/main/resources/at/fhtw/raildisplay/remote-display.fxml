@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox maxHeight="600.0" prefWidth="900.0" style="-fx-background-color: #101E36; -fx-control-inner-background: #1B304B; -fx-control-inner-background-alt: #223954; -fx-padding: 15px; -fx-spacing: 12px; -fx-font-size: 18px;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="at.fhtw.raildisplay.display.RemoteDisplayController">
+   <children>
+      <Label style="-fx-text-fill: white; -fx-font-size: 28px; -fx-font-weight: bold;" text="Abfahrten" />
+      <TableView fx:id="trainTable" prefHeight="200.0" prefWidth="200.0" style="-fx-base: #294363; -fx-table-cell-border-color: #304965; -fx-focus-color: transparent; -fx-faint-focus-color: transparent;">
+        <columns>
+          <TableColumn fx:id="trainNumberColumn" prefWidth="150.0" text="Zug" />
+          <TableColumn fx:id="destinationColumn" prefWidth="390.0" text="Zielort" />
+            <TableColumn fx:id="departureTimeColumn" prefWidth="170.0" style="-fx-alignment: CENTER;" text="Abfahrt" />
+            <TableColumn fx:id="plattformColumn" prefWidth="140.0" style="-fx-alignment: CENTER;" text="Gleis" />
+        </columns>
+      </TableView>
+      <Label style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;" text="Fahrgastinformationen" />
+      <ListView fx:id="informationList" maxHeight="120.0" prefHeight="100.0" prefWidth="200.0" style="-fx-focus-color: transparent; -fx-base: #294363; -fx-faint-focus-color: transparent;" VBox.vgrow="NEVER" />
+      <HBox maxHeight="45.0" minHeight="45.0" prefHeight="45.0" prefWidth="200.0" spacing="10.0" VBox.vgrow="NEVER" />
+   </children>
+</VBox>
