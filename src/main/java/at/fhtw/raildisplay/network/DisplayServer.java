@@ -1,0 +1,74 @@
+package at.fhtw.raildisplay.network;
+
+import at.fhtw.raildisplay.management.ContentManager;
+import at.fhtw.raildisplay.model.DisplayContent;
+import at.fhtw.raildisplay.model.PassengerInformation;
+import at.fhtw.raildisplay.model.TrainConnection;
+import at.fhtw.raildisplay.util.ContentConverter;
+
+import java.io.IOException;
+import java.io.OutputStream;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
+
+public class DisplayServer {
+
+    public void sendContents(List<DisplayContent> contents) throws IOException {
+
+        try (ServerSocket server = new ServerSocket(4711)) {
+
+            while (true) {
+
+                try (Socket client = server.accept();
+                     OutputStream out = client.getOutputStream()) {
+
+                    String message = serializeContents(contents);
+
+                    out.write(message.getBytes());
+
+
+
+
+
+                }
+            }
+        }
+    }
+
+    private String serializeContents(List<DisplayContent> contents) {
+
+        String message = "";
+
+        for (DisplayContent content : contents) {
+            message = message + ContentConverter.serialize(content) + "\n";
+        }
+
+        return message;
+    }
+
+
+
+    public static void main(String[] args) {
+        DisplayServer server = new DisplayServer();
+        ContentManager contentManager = new ContentManager();
+
+        contentManager.getContents().add(new TrainConnection("RJ 560", "Wien",
+                LocalTime.of(14, 30), "3"));
+
+        contentManager.getContents().add(new TrainConnection("ICE 92", "Linz",
+                LocalTime.of(15, 45), "2"));
+
+        contentManager.getContents().add(new PassengerInformation("Aufzug außer Betrieb"));
+
+        try {
+            System.out.println("Waiting for client...");
+            server.sendContents(contentManager.getContents());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+}
