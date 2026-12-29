@@ -10,85 +10,78 @@ public class TrainConnection extends DisplayContent {
     private LocalTime departureTime;
     private String plattform;
 
-public TrainConnection (String trainNumber,
-                        String destination,
-                        LocalTime departureTime,
-                        String plattform) {
+    public TrainConnection(String trainNumber,
+                           String destination,
+                           LocalTime departureTime,
+                           String plattform) {
 
-    this.trainNumber = trainNumber;
-    this.destination = destination;
-    this.departureTime = departureTime;
-    this.plattform = plattform;
+        this.trainNumber = trainNumber;
+        this.destination = destination;
+        this.departureTime = departureTime;
+        this.plattform = plattform;
 
-
-}
-
-public String getTrainNumber(){
-
-    return trainNumber;
 
     }
 
-public String getDestination(){
+    public String getTrainNumber() {
+
+        return trainNumber;
+
+    }
+
+    public String getDestination() {
 
 
-    return destination;
+        return destination;
 
-}
+    }
 
-public LocalTime getDepartureTime(){
+    public LocalTime getDepartureTime() {
 
-    return departureTime;
+        return departureTime;
 
-}
+    }
 
-public String getPlattform(){
+    public String getPlattform() {
 
-    return plattform;
+        return plattform;
 
-}
-
-
+    }
 
 
-public void setTrainNumber(String trainNumber){
+    public void setTrainNumber(String trainNumber) {
 
-    this.trainNumber = trainNumber;
+        this.trainNumber = trainNumber;
 
-}
+    }
 
-public void setDestination(String destination){
+    public void setDestination(String destination) {
 
-    this.destination = destination;
-
-
-}
+        this.destination = destination;
 
 
-public void setDepartureTime(LocalTime departureTime){
-
-    this.departureTime = departureTime;
+    }
 
 
-}
+    public void setDepartureTime(LocalTime departureTime) {
 
-public void setPlattform (String plattform){
-
-    this.plattform = plattform;
+        this.departureTime = departureTime;
 
 
-}
+    }
+
+    public void setPlattform(String plattform) {
+
+        this.plattform = plattform;
 
 
-
-
+    }
 
 
     @Override
-    public String getDisplay() {
-
-    return trainNumber + " " + destination + " " + departureTime + " " + plattform;
-
-
+    public String toString() {
+        return trainNumber + " " + destination + " " + departureTime + " " + plattform;
     }
 }
+
+
