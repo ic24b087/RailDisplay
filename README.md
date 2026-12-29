@@ -15,13 +15,13 @@ an ein entferntes Display übertragen werden.
 ## Must Have Features (Genügend – 4)
 
 - [ ] Zugverbindungen und Fahrgastinformationen können erstellt, bearbeitet und gelöscht werden.
-- [ ] Inhalte können über TCP an ein entferntes Display übertragen und dort angezeigt werden.
-- [ ] Inhalte können in einer Datei gespeichert und nach einem Neustart wieder geladen werden.
+- [x] Inhalte können über TCP an ein entferntes Display übertragen und dort angezeigt werden.
+- [x] Inhalte können in einer Datei gespeichert und nach einem Neustart wieder geladen werden.
 
 ## Should Have Features (Befriedigend – 3)
 
 - [ ] Die Schriftgröße sowie die Schrift- und Hintergrundfarbe der Abfahrtstafel können angepasst werden.
-- [ ] Zugverbindungen können nach ihrer Abfahrtszeit sortiert werden.
+- [x] Zugverbindungen können nach ihrer Abfahrtszeit sortiert werden.
 - [ ] Die aktuelle Uhrzeit wird auf der Abfahrtstafel angezeigt und automatisch aktualisiert.
 
 ## Nice to Have Features (Gut – 2)
