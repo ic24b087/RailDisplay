@@ -60,6 +60,9 @@ public class RemoteDisplayController {
         trainTable.setColumnResizePolicy(
                 TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
         informationList.setItems(information);
+
+        departureTimeColumn.setSortType(TableColumn.SortType.ASCENDING);
+        trainTable.getSortOrder().setAll(List.of(departureTimeColumn));
     }
 
     public void showContents(List<DisplayContent> contents) {
@@ -77,5 +80,6 @@ public class RemoteDisplayController {
                 information.add(content.toString());
             }
         }
+        trainTable.sort();
     }
 }
