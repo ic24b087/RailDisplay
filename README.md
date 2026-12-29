@@ -62,7 +62,7 @@ Folgende Klassen stehen für die Entwicklung der Features zur Verfügung:
 ## Gemeinsame Methoden
 
 - `ContentManager.getContents()` – Zugriff auf die Liste vom Typ `List<DisplayContent>`
-- `DisplayContent.getDisplay()` – Textdarstellung eines Inhalts
+- `DisplayContent.toString()` – Textdarstellung eines Inhalts
 - `ContentConverter.serialize(content)` – Objekt in String umwandeln
 - `ContentConverter.deserialize(line)` – String in Objekt umwandeln
 

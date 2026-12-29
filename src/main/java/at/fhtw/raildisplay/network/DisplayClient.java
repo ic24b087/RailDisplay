@@ -41,7 +41,7 @@ public class DisplayClient {
             List<DisplayContent> contents = client.receiveContents("localhost");
 
             for (DisplayContent content : contents) {
-                System.out.println(content.getDisplay());
+                System.out.println(content);
             }
 
         } catch (IOException e) {

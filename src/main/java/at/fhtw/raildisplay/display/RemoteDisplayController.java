@@ -74,7 +74,7 @@ public class RemoteDisplayController {
             }
 
             if (content instanceof PassengerInformation) {
-                information.add(content.getDisplay());
+                information.add(content.toString());
             }
         }
     }

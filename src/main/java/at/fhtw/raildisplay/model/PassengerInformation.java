@@ -17,7 +17,7 @@ public class PassengerInformation extends DisplayContent {
     }
 
     @Override
-    public String getDisplay() {
+    public String toString() {
         return message;
     }
 }
