@@ -10,6 +10,7 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,40 +19,34 @@ public class FileManager {
     private final String fileName = "contents.csv";
 
     public void save(List<DisplayContent> contents) throws IOException {
-
-        // TODO: Datei mit FileWriter und BufferedWriter öffnen.
-        // UTF-8 und Try-with-Resources verwenden.
-        // Bestehende Datei überschreiben, nicht anhängen.
-
-        // TODO: Über contents mit einer for-each-Schleife iterieren.
-        // Jedes Objekt mit ContentConverter.serialize(content)
-        // in einen String umwandeln.
-
-        // TODO: Jeden String in eine eigene Zeile schreiben.
-
-        throw new UnsupportedOperationException("Speichern noch offen");
+        try (BufferedWriter writer =
+                     new BufferedWriter(new FileWriter(fileName, StandardCharsets.UTF_8))) {
+            for (DisplayContent content : contents) {
+                String line = ContentConverter.serialize(content);
+                writer.write(line);
+                writer.newLine();
+            }
+        }
     }
 
     public List<DisplayContent> load() throws IOException {
+        List<DisplayContent> contents = new ArrayList<>();
+        File file = new File(fileName);
 
-        // TODO: Eine neue ArrayList<DisplayContent> erstellen.
+        if (Files.notExists(file.toPath())) {
+            return contents;
+        }
 
-        // TODO: Falls die Datei beim ersten Start nicht existiert,
-        // eine leere Liste zurückgeben.
+        try (BufferedReader reader =
+                     new BufferedReader(new FileReader(file, StandardCharsets.UTF_8))) {
+            String line;
 
-        // TODO: Datei mit FileReader und BufferedReader öffnen.
-        // UTF-8 und Try-with-Resources verwenden.
+            while ((line = reader.readLine()) != null) {
+                DisplayContent content = ContentConverter.deserialize(line);
+                contents.add(content);
+            }
+        }
 
-        // TODO: Datei mit readLine() zeilenweise einlesen.
-
-        // TODO: Jede Zeile mit ContentConverter.deserialize(line)
-        // in ein DisplayContent-Objekt umwandeln.
-
-        // TODO: Die Objekte zur Liste hinzufügen.
-
-        // TODO: Die fertige Liste zurückgeben.
-        // Andere Lese- und Formatfehler nicht ignorieren.
-
-        throw new UnsupportedOperationException("Laden noch offen");
+        return contents;
     }
 }
