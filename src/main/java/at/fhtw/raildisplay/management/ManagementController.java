@@ -11,6 +11,7 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
 
 import java.time.LocalTime;
+import java.time.format.DateTimeParseException;
 
 public class ManagementController {
 
@@ -62,61 +63,210 @@ public class ManagementController {
 
     @FXML
     private void addTrain() {
-        // TODO: Textfelder mit getText() auslesen.
-        // Abfahrtszeit mit LocalTime.parse() umwandeln.
-        // TrainConnection erstellen.
-        // manager.addContent(train) verwenden.
-        // Ungültige Eingaben behandeln.
-        // contentsChanged() aufrufen.
+
+        // Eingabefelder auslesen
+        String trainNumber = trainNumberField.getText().trim();
+        String destination = destinationField.getText().trim();
+        String time = departureTimeField.getText().trim();
+        String plattform = plattformField.getText().trim();
+
+        // Prüfen, ob alle Felder ausgefüllt sind
+        if (!trainNumber.isEmpty() && !destination.isEmpty()
+                && !time.isEmpty() && !plattform.isEmpty()) {
+
+            try {
+                // Text in eine Uhrzeit umwandeln
+                LocalTime departureTime = LocalTime.parse(time);
+
+                // Neue Zugverbindung erstellen
+                TrainConnection train = new TrainConnection(
+                        trainNumber, destination, departureTime, plattform);
+
+                // Zugverbindung hinzufügen
+                manager.addContent(train);
+                contentsChanged();
+
+                // Eingabefelder leeren
+                trainNumberField.clear();
+                destinationField.clear();
+                departureTimeField.clear();
+                plattformField.clear();
+
+            } catch (DateTimeParseException e) {
+                System.out.println("Ungültige Uhrzeit! Bitte HH:mm eingeben.");
+            }
+        }
     }
 
     @FXML
     private void editTrain() {
-        // TODO: Ausgewählten Zug ermitteln.
-        // Vorhandene Setter verwenden.
-        // Ungültige Eingaben behandeln.
-        // contentsChanged() aufrufen.
+
+        // Ausgewählten Zug ermitteln
+        TrainConnection train =
+                trainList.getSelectionModel().getSelectedItem();
+
+        // Eingabefelder auslesen
+        String trainNumber = trainNumberField.getText().trim();
+        String destination = destinationField.getText().trim();
+        String time = departureTimeField.getText().trim();
+        String plattform = plattformField.getText().trim();
+
+        // Auswahl und Eingaben überprüfen
+        if (train != null && !trainNumber.isEmpty()
+                && !destination.isEmpty() && !time.isEmpty()
+                && !plattform.isEmpty()) {
+
+            try {
+                // Text in eine Uhrzeit umwandeln
+                LocalTime departureTime = LocalTime.parse(time);
+
+                // Bestehende Zugverbindung verändern
+                train.setTrainNumber(trainNumber);
+                train.setDestination(destination);
+                train.setDepartureTime(departureTime);
+                train.setPlattform(plattform);
+
+                // Anzeige aktualisieren
+                contentsChanged();
+
+                // Eingabefelder leeren
+                trainNumberField.clear();
+                destinationField.clear();
+                departureTimeField.clear();
+                plattformField.clear();
+
+            } catch (DateTimeParseException e) {
+                System.out.println("Ungültige Uhrzeit! Bitte HH:mm eingeben.");
+            }
+        }
     }
 
     @FXML
     private void removeTrain() {
-        // TODO: Ausgewählten Zug ermitteln.
-        // manager.removeContent(train) verwenden.
-        // contentsChanged() aufrufen.
+
+        // Ausgewählten Zug ermitteln
+        TrainConnection train =
+                trainList.getSelectionModel().getSelectedItem();
+
+        // Prüfen, ob ein Zug ausgewählt wurde
+        if (train != null) {
+
+            // Zug aus der gemeinsamen Liste entfernen
+            manager.removeContent(train);
+
+            // Anzeige aktualisieren
+            contentsChanged();
+
+            // Eingabefelder leeren
+            trainNumberField.clear();
+            destinationField.clear();
+            departureTimeField.clear();
+            plattformField.clear();
+        }
     }
 
     @FXML
     private void addInformation() {
-        // TODO: messageField auslesen.
-        // PassengerInformation erstellen.
-        // manager.addContent(info) verwenden.
-        // contentsChanged() aufrufen.
+
+        // Hinweis aus dem Eingabefeld auslesen
+        String message = messageField.getText().trim();
+
+        // Leere Eingabe verhindern
+        if (message.isEmpty()) {
+            return;
+        }
+
+        // Neues Objekt erstellen
+        PassengerInformation info = new PassengerInformation(message);
+
+        // Hinweis zur Liste hinzufügen
+        manager.addContent(info);
+
+        // Anzeige aktualisieren
+        contentsChanged();
+
+        // Eingabefeld leeren
+        messageField.clear();
     }
 
     @FXML
     private void editInformation() {
-        // TODO: Ausgewählten Hinweis ermitteln.
-        // setMessage() verwenden.
-        // contentsChanged() aufrufen.
+
+        // Ausgewählten Hinweis ermitteln
+        PassengerInformation info =
+                informationList.getSelectionModel().getSelectedItem();
+
+        // Text aus dem Eingabefeld auslesen
+        String message = messageField.getText().trim();
+
+        // Auswahl und Eingabe überprüfen
+        if (info != null && !message.isEmpty()) {
+
+            // Bestehenden Hinweis verändern
+            info.setMessage(message);
+
+            // Anzeige aktualisieren
+            contentsChanged();
+
+            // Eingabefeld leeren
+            messageField.clear();
+        }
     }
+
 
     @FXML
     private void removeInformation() {
-        // TODO: Ausgewählten Hinweis ermitteln.
-        // manager.removeContent(info) verwenden.
-        // contentsChanged() aufrufen.
+
+        // Ausgewählten Hinweis ermitteln
+        PassengerInformation info =
+                informationList.getSelectionModel().getSelectedItem();
+
+        // Prüfen, ob ein Hinweis ausgewählt wurde
+        if (info != null) {
+
+            // Hinweis aus der gemeinsamen Liste entfernen
+            manager.removeContent(info);
+
+            // Anzeige aktualisieren
+            contentsChanged();
+
+            // Eingabefeld leeren
+            messageField.clear();
+        }
     }
 
     @FXML
     private void selectTrain() {
-        // TODO: Ausgewählten Zug ermitteln.
-        // Eingabefelder über Getter und setText() befüllen.
+
+        // Ausgewählten Zug ermitteln
+        TrainConnection train =
+                trainList.getSelectionModel().getSelectedItem();
+
+        // Prüfen, ob ein Zug ausgewählt wurde
+        if (train != null) {
+
+            // Eingabefelder mit den Zugdaten befüllen
+            trainNumberField.setText(train.getTrainNumber());
+            destinationField.setText(train.getDestination());
+            departureTimeField.setText(train.getDepartureTime().toString());
+            plattformField.setText(train.getPlattform());
+        }
     }
 
     @FXML
     private void selectInformation() {
-        // TODO: Ausgewählten Hinweis ermitteln.
-        // messageField mit getMessage() befüllen.
+
+            // Ausgewählten Hinweis ermitteln
+            PassengerInformation info =
+                    informationList.getSelectionModel().getSelectedItem();
+
+            // Prüfen, ob ein Hinweis ausgewählt wurde
+            if (info != null) {
+
+                // Hinweis im Eingabefeld anzeigen
+                messageField.setText(info.getMessage());
+
+        }
     }
 
     public void refreshContents() {
