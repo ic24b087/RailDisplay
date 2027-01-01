@@ -30,3 +30,6 @@ target/
 .idea/
 *.iml
 out/
+
+# RailDisplay runtime data
+/contents.csv

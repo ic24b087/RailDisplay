@@ -1,17 +1,21 @@
+
 package at.fhtw.raildisplay.management;
 
 import at.fhtw.raildisplay.model.DisplayContent;
 import at.fhtw.raildisplay.model.TrainConnection;
 import at.fhtw.raildisplay.model.PassengerInformation;
+import at.fhtw.raildisplay.util.ContentConverter;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.Label;
 
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
+
 
 public class ManagementController {
 
@@ -39,6 +43,11 @@ public class ManagementController {
 
     @FXML
     private TextField messageField;
+
+
+    @FXML
+    private Label errorLabel;
+
 
     @FXML
     private ListView<TrainConnection> trainList;
@@ -75,6 +84,10 @@ public class ManagementController {
                 && !time.isEmpty() && !plattform.isEmpty()) {
 
             try {
+                ContentConverter.validateField(trainNumber);
+                ContentConverter.validateField(destination);
+                ContentConverter.validateField(plattform);
+
                 // Text in eine Uhrzeit umwandeln
                 LocalTime departureTime = LocalTime.parse(time);
 
@@ -93,8 +106,12 @@ public class ManagementController {
                 plattformField.clear();
 
             } catch (DateTimeParseException e) {
-                System.out.println("Ungültige Uhrzeit! Bitte HH:mm eingeben.");
+                errorLabel.setText("Ungültige Uhrzeit! Bitte HH:mm eingeben.");
+            } catch (IllegalArgumentException e) {
+                errorLabel.setText("Semikolons und Zeilenumbrüche sind nicht erlaubt.");
             }
+        } else {
+            errorLabel.setText("Bitte alle Zugfelder ausfüllen.");
         }
     }
 
@@ -117,6 +134,10 @@ public class ManagementController {
                 && !plattform.isEmpty()) {
 
             try {
+                ContentConverter.validateField(trainNumber);
+                ContentConverter.validateField(destination);
+                ContentConverter.validateField(plattform);
+
                 // Text in eine Uhrzeit umwandeln
                 LocalTime departureTime = LocalTime.parse(time);
 
@@ -136,8 +157,14 @@ public class ManagementController {
                 plattformField.clear();
 
             } catch (DateTimeParseException e) {
-                System.out.println("Ungültige Uhrzeit! Bitte HH:mm eingeben.");
+                errorLabel.setText("Ungültige Uhrzeit! Bitte HH:mm eingeben.");
+            } catch (IllegalArgumentException e) {
+                errorLabel.setText("Semikolons und Zeilenumbrüche sind nicht erlaubt.");
             }
+        } else if (train == null) {
+            errorLabel.setText("Bitte einen Zug auswählen.");
+        } else {
+            errorLabel.setText("Bitte alle Zugfelder ausfüllen.");
         }
     }
 
@@ -162,6 +189,8 @@ public class ManagementController {
             destinationField.clear();
             departureTimeField.clear();
             plattformField.clear();
+        } else {
+            errorLabel.setText("Bitte einen Zug auswählen.");
         }
     }
 
@@ -173,20 +202,28 @@ public class ManagementController {
 
         // Leere Eingabe verhindern
         if (message.isEmpty()) {
+            errorLabel.setText("Bitte einen Hinweis eingeben.");
             return;
         }
 
-        // Neues Objekt erstellen
-        PassengerInformation info = new PassengerInformation(message);
+        try {
+            ContentConverter.validateField(message);
 
-        // Hinweis zur Liste hinzufügen
-        manager.addContent(info);
+            // Neues Objekt erstellen
+            PassengerInformation info = new PassengerInformation(message);
 
-        // Anzeige aktualisieren
-        contentsChanged();
+            // Hinweis zur Liste hinzufügen
+            manager.addContent(info);
 
-        // Eingabefeld leeren
-        messageField.clear();
+            // Anzeige aktualisieren
+            contentsChanged();
+
+            // Eingabefeld leeren
+            messageField.clear();
+
+        } catch (IllegalArgumentException e) {
+            errorLabel.setText("Semikolons und Zeilenumbrüche sind nicht erlaubt.");
+        }
     }
 
     @FXML
@@ -202,17 +239,28 @@ public class ManagementController {
         // Auswahl und Eingabe überprüfen
         if (info != null && !message.isEmpty()) {
 
-            // Bestehenden Hinweis verändern
-            info.setMessage(message);
+            try {
+                ContentConverter.validateField(message);
 
-            // Anzeige aktualisieren
-            contentsChanged();
+                // Bestehenden Hinweis verändern
+                info.setMessage(message);
 
-            // Eingabefeld leeren
-            messageField.clear();
+                // Anzeige aktualisieren
+                contentsChanged();
+
+                // Eingabefeld leeren
+                messageField.clear();
+
+            } catch (IllegalArgumentException e) {
+                errorLabel.setText("Semikolons und Zeilenumbrüche sind nicht erlaubt.");
+            }
+
+        } else if (info == null) {
+            errorLabel.setText("Bitte einen Hinweis auswählen.");
+        } else {
+            errorLabel.setText("Bitte einen Hinweis eingeben.");
         }
     }
-
 
     @FXML
     private void removeInformation() {
@@ -232,6 +280,8 @@ public class ManagementController {
 
             // Eingabefeld leeren
             messageField.clear();
+        } else {
+            errorLabel.setText("Bitte einen Hinweis auswählen.");
         }
     }
 
@@ -287,6 +337,7 @@ public class ManagementController {
     }
 
     private void contentsChanged() {
+        errorLabel.setText("");
         refreshContents();
         onContentsChanged.run();
     }

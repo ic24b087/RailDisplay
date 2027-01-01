@@ -33,6 +33,8 @@
          <Label text="Gleis" />
          <TextField fx:id="plattformField" />
 
+
+
       </VBox>
 
       <ListView fx:id="trainList" onMouseClicked="#selectTrain" prefHeight="250" prefWidth="465" />
@@ -74,5 +76,7 @@
       <Button onAction="#removeInformation" text="Hinweis löschen" />
 
    </HBox>
+
+   <Label fx:id="errorLabel" style="-fx-text-fill: red;" wrapText="true" />
 
 </VBox>
