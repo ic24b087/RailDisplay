@@ -65,7 +65,7 @@ public class ContentConverter {
         throw new IllegalArgumentException("Invalid content format");
     }
 
-    private static void validateField(String field) {
+    public static void validateField(String field) {
         if (field == null || field.indexOf(";", 0) != -1
                 || field.indexOf("\n", 0) != -1
                 || field.indexOf("\r", 0) != -1) {

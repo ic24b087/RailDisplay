@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="600.0" prefWidth="800.0" spacing="10.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="at.fhtw.raildisplay.management.ManagementController">
+
+   <padding>
+      <Insets bottom="10" left="10" right="10" top="10" />
+   </padding>
+
+   <!-- Zugverbindungen -->
+   <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Zugverbindungen" />
+
+   <HBox spacing="15">
+
+      <VBox prefWidth="300" spacing="8">
+
+         <Label text="Zugnummer" />
+         <TextField fx:id="trainNumberField" />
+
+         <Label text="Zielort" />
+         <TextField fx:id="destinationField" />
+
+         <Label text="Abfahrtszeit (HH:mm)" />
+         <TextField fx:id="departureTimeField" />
+
+         <Label text="Gleis" />
+         <TextField fx:id="plattformField" />
+
+
+
+      </VBox>
+
+      <ListView fx:id="trainList" onMouseClicked="#selectTrain" prefHeight="250" prefWidth="465" />
+
+   </HBox>
+
+   <HBox spacing="10">
+
+      <Button onAction="#addTrain" text="Zug hinzufügen" />
+
+      <Button onAction="#editTrain" text="Zug bearbeiten" />
+
+      <Button onAction="#removeTrain" text="Zug löschen" />
+
+   </HBox>
+
+   <!-- Fahrgastinformationen -->
+   <Label style="-fx-font-size: 20px; -fx-font-weight: bold;" text="Fahrgastinformationen" />
+
+   <HBox spacing="15">
+
+      <VBox prefWidth="300" spacing="8">
+
+         <Label text="Hinweis" />
+         <TextField fx:id="messageField" />
+
+      </VBox>
+
+      <ListView fx:id="informationList" onMouseClicked="#selectInformation" prefHeight="130" prefWidth="465" />
+
+   </HBox>
+
+   <HBox spacing="10">
+
+      <Button onAction="#addInformation" text="Hinweis hinzufügen" />
+
+      <Button onAction="#editInformation" text="Hinweis bearbeiten" />
+
+      <Button onAction="#removeInformation" text="Hinweis löschen" />
+
+   </HBox>
+
+   <Label fx:id="errorLabel" style="-fx-text-fill: red;" wrapText="true" />
+
+</VBox>
